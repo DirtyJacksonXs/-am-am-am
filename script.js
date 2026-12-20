@@ -1,65 +1,90 @@
 (() => {
-  const pages = [...document.querySelectorAll(".page")];
-  const dots = [...document.querySelectorAll(".dot")];
+  const book = document.getElementById("book");
+  const pages = [...book.querySelectorAll(".sheet")];
+  const dots = [...document.querySelectorAll("#dots span")];
   const counter = document.getElementById("counter");
-  const prev = document.getElementById("prev");
+  const previous = document.getElementById("prev");
   const next = document.getElementById("next");
   const restart = document.getElementById("restart");
-  const album = document.getElementById("album");
+  const hint = document.getElementById("hint");
   let current = 0;
-  let busy = false;
-  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let moving = false;
+  const duration = 820;
+  const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  function showPage(index) {
-    const target = Math.max(0, Math.min(pages.length - 1, index));
-    if (target === current || busy) return;
-    const oldPage = pages[current];
-    const newPage = pages[target];
-    const direction = target > current ? "forward" : "backward";
-    busy = true;
-
-    newPage.classList.add("active", direction === "forward" ? "turn-forward" : "turn-backward");
-    newPage.setAttribute("aria-hidden", "false");
-    oldPage.setAttribute("aria-hidden", "true");
-    current = target;
-
-    dots.forEach((dot, i) => dot.classList.toggle("current", i === current));
-    counter.textContent = String(current + 1).padStart(2, "0") + " / " + String(pages.length).padStart(2, "0");
-    prev.disabled = current === 0;
+  function updateUI() {
+    counter.innerHTML = String(current + 1).padStart(2, "0") + " <i>/</i> " + String(pages.length).padStart(2, "0");
+    dots.forEach((dot, index) => dot.classList.toggle("active", index === current));
+    previous.disabled = current === 0;
     next.disabled = current === pages.length - 1;
-
-    const finish = () => {
-      newPage.classList.remove("turn-forward", "turn-backward");
-      oldPage.classList.remove("active");
-      busy = false;
-    };
-    if (reducedMotion) finish();
-    else newPage.addEventListener("animationend", finish, { once: true });
+    hint.textContent = current === 0 ? "Toca la portada para comenzar o desliza para pasar ♡" : "Desliza la página o usa las flechas para leer ♡";
   }
 
-  prev.addEventListener("click", () => showPage(current - 1));
-  next.addEventListener("click", () => showPage(current + 1));
-  document.querySelector(".open-button").addEventListener("click", () => showPage(1));
-  restart.addEventListener("click", () => showPage(0));
+  function turnTo(target) {
+    if (moving) return;
+    const destination = Math.max(0, Math.min(pages.length - 1, target));
+    if (destination === current) return;
+    moving = true;
+    const forward = destination > current;
+    const page = forward ? pages[current] : pages[current - 1];
+    if (forward) {
+      page.style.zIndex = String(20 + current);
+      page.classList.add("flipped");
+    } else {
+      page.classList.add("turning-back");
+      page.classList.remove("flipped");
+    }
+    current = destination;
+    updateUI();
 
-  document.addEventListener("keydown", event => {
-    if (event.key === "ArrowRight" || event.key === "PageDown") showPage(current + 1);
-    if (event.key === "ArrowLeft" || event.key === "PageUp") showPage(current - 1);
+    const finish = () => {
+      page.classList.remove("turning-back");
+      if (forward) page.style.zIndex = "";
+      else page.style.zIndex = "";
+      moving = false;
+    };
+    if (reduced) finish();
+    else window.setTimeout(finish, duration);
+  }
+
+  previous.addEventListener("click", () => turnTo(current - 1));
+  next.addEventListener("click", () => turnTo(current + 1));
+  restart.addEventListener("click", () => {
+    if (moving) return;
+    const goHome = () => {
+      if (current > 0) {
+        turnTo(current - 1);
+        window.setTimeout(goHome, reduced ? 0 : duration + 40);
+      }
+    };
+    goHome();
   });
 
-  let touchStartX = 0;
-  let touchStartY = 0;
-  album.addEventListener("touchstart", event => {
-    touchStartX = event.changedTouches[0].clientX;
-    touchStartY = event.changedTouches[0].clientY;
+  book.addEventListener("click", event => {
+    if (event.target.closest("button")) return;
+    const rect = book.getBoundingClientRect();
+    if (event.clientX > rect.left + rect.width * .48) turnTo(current + 1);
+    else turnTo(current - 1);
+  });
+
+  let startX = 0;
+  let startY = 0;
+  book.addEventListener("touchstart", event => {
+    const touch = event.changedTouches[0];
+    startX = touch.clientX;
+    startY = touch.clientY;
   }, { passive: true });
-  album.addEventListener("touchend", event => {
-    const dx = event.changedTouches[0].clientX - touchStartX;
-    const dy = event.changedTouches[0].clientY - touchStartY;
-    if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.25) {
-      showPage(current + (dx < 0 ? 1 : -1));
-    }
+  book.addEventListener("touchend", event => {
+    const touch = event.changedTouches[0];
+    const dx = touch.clientX - startX;
+    const dy = touch.clientY - startY;
+    if (Math.abs(dx) > 42 && Math.abs(dx) > Math.abs(dy) * 1.2) turnTo(current + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
-  showPage(0);
+  document.addEventListener("keydown", event => {
+    if (event.key === "ArrowRight" || event.key === "PageDown") turnTo(current + 1);
+    if (event.key === "ArrowLeft" || event.key === "PageUp") turnTo(current - 1);
+  });
+
+  updateUI();
 })();
