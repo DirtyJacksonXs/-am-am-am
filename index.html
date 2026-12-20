@@ -3,101 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#183b32">
-  <meta name="description" content="Un pequeño álbum navideño hecho con amor para Analú.">
-  <title>Ñam ñam ñam — Navidad para Analú</title>
+  <meta name="theme-color" content="#8e2028">
+  <meta name="description" content="Un álbum navideño hecho a mano para Analú.">
+  <title>Para Analú — Nuestro álbum de Navidad</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&family=Caveat:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <div class="snow" aria-hidden="true"></div>
-  <header class="topbar">
-    <span class="brand">✳ nuestro pequeño diciembre</span>
-    <span class="counter" id="counter">01 / 05</span>
+  <div class="snow-layer" aria-hidden="true"></div>
+  <header class="site-head">
+    <span class="tiny-brand">✦ UN DICIEMBRE PARA RECORDAR ✦</span>
+    <span class="page-counter" id="counter">01 <i>/</i> 06</span>
   </header>
 
-  <main class="stage">
-    <div class="album" id="album">
-      <section class="page page-cover active" data-page="0" aria-label="Portada">
-        <div class="cover-ornament ornament-one">✳</div>
-        <div class="cover-ornament ornament-two">✧</div>
-        <p class="eyebrow">una pequeña sorpresa para</p>
-        <h1>Analú<span class="heart">♥</span></h1>
-        <p class="cover-subtitle">Merry Christmas, my love</p>
-        <div class="cover-art" aria-hidden="true">
-          <div class="moon"></div><div class="tree tree-back"></div><div class="tree tree-front"></div>
-          <div class="snow-ground"></div>
-          <span class="tiny-star s1">✦</span><span class="tiny-star s2">✧</span><span class="tiny-star s3">✦</span>
-        </div>
-        <p class="cover-note">Un álbum hecho a mano, aunque sea a través de una pantalla.</p>
-        <button class="open-button next" type="button">Abrir nuestro álbum <span>→</span></button>
-        <span class="page-number">24 · XII</span>
-      </section>
-
-      <section class="page paper-page" data-page="1" aria-label="Una carta">
-        <div class="page-heading"><span class="mini-label">capítulo uno</span><span class="page-flower">✿</span></div>
-        <h2>Para mi niña bonita</h2>
-        <div class="letter-lines">
-          <p class="handwritten">Mi Analú,</p>
-          <p>Si pudiera envolver un abrazo y ponerlo debajo del árbol, sería el primero de muchos que quisiera darte.</p>
-          <p>Mientras llega el día en que podamos compartir estas fechas cerquita, quise prepararte un rinconcito lleno de cositas nuestras.</p>
-          <p>Gracias por ser parte de mis días, por tus ocurrencias y por hacer que incluso la distancia tenga momentos tan bonitos.</p>
-          <p class="handwritten signoff">Con muchísimo amor,<br>tu ñengo ♡</p>
-        </div>
-        <span class="page-number">02</span>
-      </section>
-
-      <section class="page paper-page" data-page="2" aria-label="Nuestros recuerdos">
-        <div class="page-heading"><span class="mini-label">capítulo dos</span><span class="page-flower">♡</span></div>
-        <h2>Pedacitos de nosotros</h2>
-        <p class="page-intro">Hay momentos que quisiera guardar entre las páginas de un libro.</p>
-        <div class="photo-grid">
-          <div class="photo-slot"><span>✧</span><small>Nuestra foto favorita</small></div>
-          <div class="photo-slot"><span>♡</span><small>Un recuerdo bonito</small></div>
-          <div class="photo-slot wide"><span>✦</span><small>Un día para recordar</small></div>
-        </div>
-        <p class="tiny-caption">Aquí pronto vivirán nuestras fotografías.</p>
-        <span class="page-number">03</span>
-      </section>
-
-      <section class="page paper-page" data-page="3" aria-label="Nuestro rincón gamer">
-        <div class="page-heading"><span class="mini-label">capítulo tres</span><span class="page-flower">✦</span></div>
-        <h2>Player 1 + Player 2</h2>
-        <p class="page-intro">Mi compañera favorita para cualquier aventura.</p>
-        <div class="game-card">
-          <div class="pixel-sky"><span class="pixel-moon">☾</span><span class="pixel-star">✦</span><span class="pixel-tree">♠</span><span class="pixel-tree second">♠</span></div>
-          <div class="game-screen">
-            <span class="pixel-heart">♥ ♥ ♥</span>
-            <strong>LOVE QUEST</strong>
-            <small>misión especial: seguir eligiéndonos</small>
-            <span class="game-status">LEVEL ∞ · CO-OP</span>
+  <main class="book-scene">
+    <div class="book" id="book" aria-label="Álbum de Navidad. Desliza para pasar las páginas.">
+      <section class="sheet cover" data-page="0" aria-label="Portada">
+        <div class="cover-inner">
+          <div class="cover-topline"><span>EDICIÓN ESPECIAL</span><span>24 · XII</span></div>
+          <div class="cover-snowflake">❄</div>
+          <p class="cover-kicker">para la persona que hace mágico mi diciembre</p>
+          <h1>Our little<br><em>Christmas</em><br>book</h1>
+          <div class="cover-ribbon"><span>Analú</span><b>♥</b></div>
+          <div class="cover-illustration" aria-hidden="true">
+            <span class="star star-a">✦</span><span class="star star-b">✧</span><span class="star star-c">✦</span>
+            <div class="candle"></div><div class="pine pine-one"></div><div class="pine pine-two"></div>
+            <div class="gift gift-one"></div><div class="gift gift-two"></div>
+            <div class="snow-drift"></div>
           </div>
+          <p class="cover-dedication">Unas cuantas páginas, un montón de amor.</p>
+          <div class="cover-bottom"><span>HECHO A MANO, CON AMOR</span><span>PARA MI NIÑA ♡</span></div>
         </div>
-        <p class="game-quote">«Contigo, hasta perder la partida se vuelve un buen recuerdo».</p>
-        <span class="page-number">04</span>
+        <span class="cover-spine"></span>
       </section>
 
-      <section class="page page-ending" data-page="4" aria-label="La última página">
-        <div class="ending-stars">✦　✧　✦</div>
-        <p class="eyebrow">y esto es solo el comienzo</p>
-        <h2>Mi deseo de Navidad</h2>
-        <p class="ending-message">Que la vida nos regale muchos diciembres, muchas risas y, algún día, una Navidad en la que no tengamos que extrañarnos desde lejos.</p>
-        <div class="gift">🎁</div>
-        <p class="ending-sign">Te quiero muchísimo, Analú.<br><span>— tu ñengo</span></p>
-        <button class="restart-button" id="restart" type="button">Volver a empezar ↺</button>
-        <span class="page-number">05</span>
+      <section class="sheet lined-page" data-page="1" aria-label="Una carta para ti">
+        <div class="paper-holes"><i></i><i></i><i></i></div>
+        <div class="tape tape-red"></div>
+        <div class="page-top"><span>01 — UNA CARTA</span><span>❄</span></div>
+        <h2>Mi querida Analú,</h2>
+        <div class="letter-paper">
+          <p>Hola, mi niña bonita.</p>
+          <p>Quería regalarte algo que pudieras abrir y recorrer con calma, como cuando uno encuentra un álbum viejo y cada página guarda un pedacito de una historia.</p>
+          <p>Quizá hoy nos toque pasar Navidad a través de una pantalla, pero eso no hace más pequeño lo que siento por ti. Si pudiera, llenaría estas páginas de abrazos, besitos y momentos a tu lado.</p>
+          <p>Así que hice este pequeño libro para recordarte cuánto te quiero y lo feliz que me hace tenerte en mi vida.</p>
+          <p class="letter-sign">Con todo mi amor,<br>tu ñengo <span>♡</span></p>
+        </div>
+        <span class="page-no">01</span>
+      </section>
+
+      <section class="sheet scrapbook-page" data-page="2" aria-label="Nuestros recuerdos">
+        <div class="page-top"><span>02 — NUESTROS RECUERDOS</span><span>♥</span></div>
+        <h2>Pedacitos de nosotros</h2>
+        <p class="page-subtitle">Pequeños instantes que merecen quedarse para siempre.</p>
+        <div class="memory-board">
+          <figure class="polaroid tilt-left">
+            <div class="photo-window photo-one"><span>♡</span></div>
+            <figcaption>Nuestra foto favorita</figcaption>
+          </figure>
+          <figure class="polaroid tilt-right">
+            <div class="photo-window photo-two"><span>✦</span></div>
+            <figcaption>Mi persona favorita</figcaption>
+          </figure>
+          <figure class="polaroid tilt-low">
+            <div class="photo-window photo-three"><span>❄</span></div>
+            <figcaption>Un recuerdo bonito</figcaption>
+          </figure>
+          <span class="sticker sticker-heart">♥</span>
+          <span class="sticker sticker-star">✧</span>
+        </div>
+        <p class="hand-note">Ojalá pudiera imprimir cada momento contigo y pegarlo aquí.</p>
+        <span class="page-no">02</span>
+      </section>
+
+      <section class="sheet gamer-page" data-page="3" aria-label="Nuestro rincón gamer">
+        <div class="page-top"><span>03 — PLAYER 1 + PLAYER 2</span><span>★</span></div>
+        <h2>Mi player favorita</h2>
+        <p class="page-subtitle">Dos jugadores, un mismo equipo.</p>
+        <div class="game-frame">
+          <div class="game-header"><span>♡ LOVE QUEST ♡</span><small>CO-OP MODE</small></div>
+          <div class="game-world">
+            <div class="pixel-moon"></div><span class="pixel-spark spark-one">✦</span><span class="pixel-spark spark-two">✧</span>
+            <div class="pixel-hill hill-back"></div><div class="pixel-hill hill-front"></div>
+            <div class="pixel-tree tree-left">♠</div><div class="pixel-tree tree-right">♠</div>
+            <div class="pixel-character">♥</div>
+            <div class="game-ground"></div>
+          </div>
+          <div class="game-stats"><span>PLAYER 1 <b>ÑENGO</b></span><span>PLAYER 2 <b>ANALÚ</b></span></div>
+          <div class="game-message">MISIÓN: SEGUIR ELIGIÉNDONOS</div>
+        </div>
+        <div class="controller-wrap" aria-hidden="true">
+          <svg class="controller" viewBox="0 0 320 150" role="img">
+            <path d="M83 35C48 35 31 53 22 91L13 123c-4 16 15 24 27 13l38-34h164l38 34c12 11 31 3 27-13l-9-32c-9-38-26-56-61-56H83Z" fill="#b82f38" stroke="#76232a" stroke-width="6"/>
+            <path d="M79 71h42M100 50v42" stroke="#f9e9d7" stroke-width="9" stroke-linecap="round"/>
+            <circle cx="224" cy="61" r="10" fill="#f9e9d7"/><circle cx="249" cy="83" r="10" fill="#f9e9d7"/>
+            <circle cx="201" cy="87" r="7" fill="#f1c7a7"/><circle cx="272" cy="56" r="7" fill="#f1c7a7"/>
+            <path d="M139 116h42" stroke="#76232a" stroke-width="5" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <p class="game-caption">Contigo, hasta perder se siente como ganar.</p>
+        <span class="page-no">03</span>
+      </section>
+
+      <section class="sheet scrapbook-page keepsake-page" data-page="4" aria-label="Cosas que amo de ti">
+        <div class="page-top"><span>04 — MI PERSONA FAVORITA</span><span>✿</span></div>
+        <h2>Cosas que amo de ti</h2>
+        <p class="page-subtitle">Y que nunca quiero que olvides.</p>
+        <div class="keepsake-list">
+          <div><b>01</b><span>Tu forma tan bonita de querer.</span><i>♥</i></div>
+          <div><b>02</b><span>Tu voz, tus canciones y tu piano.</span><i>♫</i></div>
+          <div><b>03</b><span>Tu sonrisa y esos ojitos preciosos.</span><i>✧</i></div>
+          <div><b>04</b><span>Tu corazón, tu empatía y tu locura.</span><i>♡</i></div>
+          <div><b>05</b><span>Que seas tú, incluso en los días difíciles.</span><i>❄</i></div>
+        </div>
+        <div class="sticker-note">Nunca dudes de lo especial que eres para mí.</div>
+        <span class="page-no">04</span>
+      </section>
+
+      <section class="sheet final-page" data-page="5" aria-label="Mi deseo de Navidad">
+        <div class="final-frame">
+          <div class="final-stars">✦　✧　❄　✧　✦</div>
+          <p class="final-kicker">MI DESEO DE NAVIDAD</p>
+          <h2>Que vengan<br><em>muchas más</em><br>Navidades juntos.</h2>
+          <div class="final-wreath">♡</div>
+          <p class="final-message">Y que algún día no tengamos que desearnos feliz Navidad desde lejos, sino abrazarnos y celebrar juntitos.</p>
+          <p class="final-sign">Te quiero muchísimo, mi mermelada.<br><span>Para siempre, tu ñengo.</span></p>
+          <button class="restart" id="restart" type="button">Volver a leer nuestro libro ↺</button>
+          <div class="final-bottom">FIN DE ESTA PÁGINA, NO DE NUESTRA HISTORIA ♥</div>
+        </div>
+        <span class="page-no">05</span>
       </section>
     </div>
-    <nav class="page-controls" aria-label="Controles del álbum">
-      <button class="arrow-button" id="prev" type="button" aria-label="Página anterior" disabled>←</button>
-      <div class="dots" id="dots"><span class="dot current"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span></div>
-      <button class="arrow-button" id="next" type="button" aria-label="Página siguiente">→</button>
-    </nav>
-    <p class="hint">Pasa las páginas con las flechitas ♡</p>
+
+    <div class="book-controls">
+      <button id="prev" class="turn-button" type="button" aria-label="Página anterior" disabled>←</button>
+      <div class="progress-dots" id="dots" aria-label="Progreso"><span class="active"></span><span></span><span></span><span></span><span></span><span></span></div>
+      <button id="next" class="turn-button" type="button" aria-label="Página siguiente">→</button>
+    </div>
+    <p class="gesture-hint" id="hint">Desliza la página o usa las flechas para leer ♡</p>
   </main>
-  <footer>hecho con amor, especialmente para ti <span>♥</span></footer>
+
+  <footer class="site-foot">UN LIBRITO HECHO CON AMOR <span>♥</span> SOLO PARA ANALÚ</footer>
   <script src="script.js"></script>
 </body>
 </html>
